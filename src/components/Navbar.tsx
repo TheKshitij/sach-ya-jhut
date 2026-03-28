@@ -4,19 +4,17 @@ import React, { useState, useEffect } from 'react';
 import { Search, User, Moon, Sun, Menu } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useTheme } from 'next-themes';
 import { cn } from '../lib/utils';
 
 export default function Navbar() {
-  const [isDark, setIsDark] = useState(false);
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [isDark]);
+    setMounted(true);
+  }, []);
 
   const navLinks = [
     { name: 'Feed', path: '/' },
@@ -29,7 +27,7 @@ export default function Navbar() {
     <nav className="fixed top-0 z-50 w-full h-14 bg-surface/80 dark:bg-surface-dark/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 px-6 flex justify-between items-center">
       <div className="flex items-center gap-8">
         <Link href="/" className="font-headline text-xl font-black italic tracking-tight text-zinc-900 dark:text-white">
-          VeriFeed
+          SachYaJhut
         </Link>
         <div className="hidden md:flex gap-6">
           {navLinks.map((link) => (
@@ -58,18 +56,18 @@ export default function Navbar() {
             className="bg-zinc-100 dark:bg-zinc-800 border-none rounded-full py-1.5 pl-9 pr-4 w-56 text-xs focus:ring-2 focus:ring-zinc-200 dark:focus:ring-zinc-700 outline-none text-zinc-900 dark:text-white"
           />
         </div>
-        
+
         <button
-          onClick={() => setIsDark(!isDark)}
+          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           className="p-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-900 dark:text-white"
         >
-          {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          {mounted && theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
 
         <button className="p-0.5 rounded-full border-2 border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white">
           <User className="w-5 h-5" />
         </button>
-        
+
         <button className="md:hidden p-1.5 text-zinc-900 dark:text-white">
           <Menu className="w-5 h-5" />
         </button>

@@ -45,7 +45,7 @@ export default function PostCard({ post, index }: PostCardProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
       className={cn(
-        "bg-white dark:bg-zinc-900 rounded-2xl editorial-shadow overflow-hidden group border border-zinc-100 dark:border-zinc-800",
+        "bg-white dark:bg-zinc-900 rounded-lg editorial-shadow overflow-hidden group border border-zinc-200 dark:border-zinc-800",
         post.status === 'misleading' && "opacity-80 grayscale-[0.3]"
       )}
     >
@@ -85,10 +85,10 @@ export default function PostCard({ post, index }: PostCardProps) {
         </p>
 
         {post.factCheck && (
-          <div className="bg-zinc-50 dark:bg-zinc-800/30 p-3 rounded-lg mb-4 border-l-2 border-amber-500/50">
-            <p className="text-[9px] font-bold text-amber-700 dark:text-amber-500 uppercase mb-1 flex items-center gap-1">
+          <div className="bg-zinc-50 dark:bg-zinc-800/30 p-3 rounded mb-4 border-l-2 border-zinc-900 dark:border-zinc-400">
+            <p className="text-[9px] font-bold text-zinc-500 dark:text-zinc-400 uppercase mb-1 flex items-center gap-1 tracking-wider">
               <ShieldCheck className="w-2.5 h-2.5" />
-              VeriFeed Fact-Check
+              Editorial Verdict
             </p>
             <p className="text-[11px] text-zinc-700 dark:text-zinc-300 leading-snug">
               {post.factCheck}
@@ -121,35 +121,35 @@ export default function PostCard({ post, index }: PostCardProps) {
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden mb-4"
             >
-              <div className="bg-zinc-50 dark:bg-zinc-800/50 rounded-xl p-4 border border-zinc-100 dark:border-zinc-700">
+              <div className="bg-zinc-50 dark:bg-zinc-800/50 rounded p-4 border border-zinc-200 dark:border-zinc-700">
                 <h3 className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-3 flex items-center gap-2">
                   <Network className="w-3 h-3" />
-                  Cascading Spread Analysis
+                  Spread Analysis
                 </h3>
                 <div className="grid grid-cols-3 gap-4">
                   <div className="text-center">
-                    <div className="text-lg font-black text-zinc-900 dark:text-white leading-none">84k</div>
+                    <div className="text-lg font-black text-zinc-900 dark:text-white leading-none">—</div>
                     <div className="text-[9px] text-zinc-500 uppercase font-bold mt-1">Reach</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-lg font-black text-emerald-600 leading-none">+12%</div>
+                    <div className="text-lg font-black text-zinc-600 dark:text-zinc-400 leading-none">—</div>
                     <div className="text-[9px] text-zinc-500 uppercase font-bold mt-1">Velocity</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-lg font-black text-rose-500 leading-none">High</div>
+                    <div className="text-lg font-black text-zinc-500 leading-none">—</div>
                     <div className="text-[9px] text-zinc-500 uppercase font-bold mt-1">Risk</div>
                   </div>
                 </div>
                 <div className="mt-4 space-y-2">
                   <div className="flex items-center justify-between text-[10px]">
                     <span className="text-zinc-500">Spread Pattern</span>
-                    <span className="text-zinc-900 dark:text-white font-bold italic">Cascading Viral</span>
+                    <span className="text-zinc-900 dark:text-white font-bold">Pending analysis</span>
                   </div>
-                  <div className="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+                  <div className="w-full h-px bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: '75%' }}
-                      className="h-full bg-emerald-500"
+                      className="h-full bg-zinc-400"
                     />
                   </div>
                 </div>
@@ -190,13 +190,13 @@ export default function PostCard({ post, index }: PostCardProps) {
               Source
             </a>
             <button className={cn(
-              "flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[10px] font-bold transition-all active:scale-95",
+              "flex items-center gap-1.5 px-4 py-1.5 rounded text-[10px] font-bold transition-all active:scale-95",
               post.status === 'misleading' 
-                ? "bg-rose-600 text-white hover:bg-rose-700" 
+                ? "bg-rose-700 text-white hover:bg-rose-800" 
                 : "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:opacity-90"
             )}>
               <Share2 className="w-2.5 h-2.5" />
-              {post.status === 'misleading' ? 'Share Anyway' : 'Share Insight'}
+              {post.status === 'misleading' ? 'Share Regardless' : 'Share'}
             </button>
           </div>
         </div>

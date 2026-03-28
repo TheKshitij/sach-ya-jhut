@@ -62,7 +62,7 @@ export default function RightSidebar() {
 
       <div className="p-4 text-center">
         <p className="text-[9px] text-zinc-400 uppercase tracking-widest font-bold mb-3">
-          © 2026 VeriFeed Intelligence
+          © 2026 SachYaJhut Intelligence
         </p>
         <div className="flex justify-center gap-3 text-[9px] text-zinc-500 font-medium">
           <a href="#" className="hover:underline">Privacy</a>

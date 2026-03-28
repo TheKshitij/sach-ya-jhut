@@ -5,6 +5,7 @@ import { queryNews } from "../../../../lib/news";
 import { querySearch } from "../../../../lib/search";
 import { translateText, detectLanguage } from "../../../../lib/translate";
 import { scrapeUrl } from "../../../../lib/scraper";
+import { getCached, setCached } from "../../../../lib/cache";
 import { ClaudeVerdict } from "../../../../lib/types";
 
 export const maxDuration = 60;
@@ -40,27 +41,36 @@ export async function POST(request: NextRequest) {
       translatedText = translation.translatedText;
     }
 
-    // Step 0.75: Extract claims using Claude
+    // Step 0.75: Extract claims
     const claims = await extractClaims(translatedText);
 
     if (claims.length === 0) {
       return NextResponse.json(
-        {
-          error:
-            "No verifiable claims found in the input. Please provide a factual claim to check.",
-        },
+        { error: "No verifiable claims found in the input. Please provide a factual claim to check." },
         { status: 400 }
       );
     }
 
-    // Step 1–3: For each claim, gather evidence and synthesize verdict
+    // Step 1–4: For each claim, check cache first — then gather evidence + synthesize
     const allFactChecks: any[] = [];
     const allNews: any[] = [];
     const allSearch: any[] = [];
     const verdicts: ClaudeVerdict[] = [];
 
     for (const claim of claims) {
-      // Gather evidence in parallel
+      // ── Cache check: skip all API calls if we already have a fresh verdict ──
+      const cached = getCached(claim);
+      if (cached) {
+        console.log(`[route] Cache HIT for: "${claim.substring(0, 60)}"`);
+        verdicts.push(cached.verdict);
+        allFactChecks.push(...(cached.factChecks || []));
+        allNews.push(...(cached.news || []));
+        allSearch.push(...(cached.search || []));
+        continue;
+      }
+
+      // ── Cache MISS: gather evidence in parallel ──────────────────────────────
+      console.log(`[route] Cache MISS — running full pipeline for: "${claim.substring(0, 60)}"`);
       const [factChecks, news, search] = await Promise.all([
         queryFactCheck(claim),
         queryNews(claim),
@@ -71,7 +81,7 @@ export async function POST(request: NextRequest) {
       allNews.push(...news);
       allSearch.push(...search);
 
-      // Step 4: Ask Claude to synthesize a verdict
+      // ── Synthesize verdict via the 4-tier engine waterfall ───────────────────
       const verdict = await synthesizeVerdict(
         claim,
         factChecks,
@@ -81,6 +91,16 @@ export async function POST(request: NextRequest) {
       );
 
       verdicts.push(verdict);
+
+      // Only cache if it's a real answer, not a failsafe
+      if (verdict.confidence > 0 || verdict.verdict !== "UNVERIFIED") {
+        setCached(claim, { verdict, factChecks, news, search });
+      }
+
+      // Throttle between claims to protect against burst 429s on multi-claim inputs
+      if (claims.length > 1) {
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+      }
     }
 
     return NextResponse.json({
@@ -96,14 +116,7 @@ export async function POST(request: NextRequest) {
       detectedLanguage,
     });
   } catch (error: any) {
-    console.error("Check pipeline error:", error);
-    if (error?.message?.includes("429") || error?.message?.includes("quota") || error?.message?.includes("Too Many Requests")) {
-      return NextResponse.json(
-        { error: "Google Gemini API rate limit exceeded. Please wait a minute and try again." },
-        { status: 429 }
-      );
-    }
-    
+    console.error("[route] Check pipeline error:", error);
     return NextResponse.json(
       { error: `Fact-check pipeline failed: ${error?.message || "Unknown error"}` },
       { status: 500 }

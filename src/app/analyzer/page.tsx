@@ -84,13 +84,13 @@ export default function AnalyzerPage() {
   return (
     <div className="max-w-4xl mx-auto py-8">
       <section className="mb-12">
-        <h1 className="font-headline text-5xl font-black text-zinc-900 dark:text-white mb-4">Claim Analyzer</h1>
-        <p className="font-body text-lg text-zinc-500 dark:text-zinc-400 max-w-2xl">
-          Use our advanced linguistic and factual cross-referencing engine to determine the authenticity of digital information.
+        <h1 className="font-headline text-5xl font-black text-zinc-900 dark:text-white mb-4">Claim Analysis</h1>
+        <p className="font-body text-base text-zinc-500 dark:text-zinc-400 max-w-2xl leading-relaxed">
+          Cross-reference any claim, headline, or forwarded message against verified sources. Results cite named publications and fact-check databases.
         </p>
       </section>
 
-      <div className="bg-white dark:bg-zinc-900 rounded-2xl editorial-shadow p-8 mb-12 border border-zinc-100 dark:border-zinc-800 relative">
+      <div className="bg-white dark:bg-zinc-900 rounded-lg editorial-shadow p-8 mb-12 border border-zinc-200 dark:border-zinc-800 relative">
         <div className="flex items-center gap-2 mb-4 text-zinc-400">
           <Sparkles className="w-4 h-4" />
           <span className="text-[10px] uppercase tracking-widest font-bold">Verification Input</span>
@@ -109,11 +109,11 @@ export default function AnalyzerPage() {
               {attachments.map((att, i) => (
                 <div key={i} className="relative group">
                   {att.type === 'image' ? (
-                    <div className="w-24 h-24 rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-700">
+                    <div className="w-24 h-24 rounded overflow-hidden border border-zinc-200 dark:border-zinc-700">
                       <img src={att.value} alt="Preview" className="w-full h-full object-cover" />
                     </div>
                   ) : (
-                    <div className="h-24 w-48 bg-zinc-50 dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700 p-3 flex flex-col justify-center">
+                    <div className="h-24 w-48 bg-zinc-50 dark:bg-zinc-800 rounded border border-zinc-200 dark:border-zinc-700 p-3 flex flex-col justify-center">
                       <LinkIcon className="w-4 h-4 text-emerald-600 mb-2" />
                       <p className="text-[10px] font-mono truncate text-zinc-500">{att.value}</p>
                     </div>
@@ -134,7 +134,7 @@ export default function AnalyzerPage() {
           <div className="relative">
             <button
               onClick={() => setShowMenu(!showMenu)}
-              className="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+              className="w-10 h-10 rounded flex items-center justify-center text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
             >
               <Plus className={cn("w-5 h-5 transition-transform", showMenu && "rotate-45")} />
             </button>
@@ -150,18 +150,18 @@ export default function AnalyzerPage() {
                     initial={{ opacity: 0, scale: 0.95, y: 10 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                    className="absolute bottom-full left-0 mb-4 w-56 bg-zinc-900 dark:bg-zinc-800 rounded-2xl shadow-2xl border border-zinc-800 dark:border-zinc-700 p-2 z-50"
+                    className="absolute bottom-full left-0 mb-4 w-56 bg-zinc-900 dark:bg-zinc-800 rounded-lg shadow-2xl border border-zinc-800 dark:border-zinc-700 p-2 z-50"
                   >
                     <button 
                       onClick={() => fileInputRef.current?.click()}
-                      className="w-full flex items-center gap-3 p-3 text-white hover:bg-zinc-800 dark:hover:bg-zinc-700 rounded-xl transition-colors text-sm font-medium"
+                      className="w-full flex items-center gap-3 p-3 text-white hover:bg-zinc-800 dark:hover:bg-zinc-700 rounded transition-colors text-sm font-medium"
                     >
                       <ImageIcon className="w-4 h-4 text-zinc-400" />
                       Upload image
                     </button>
                     <button 
                       onClick={addUrl}
-                      className="w-full flex items-center gap-3 p-3 text-white hover:bg-zinc-800 dark:hover:bg-zinc-700 rounded-xl transition-colors text-sm font-medium"
+                      className="w-full flex items-center gap-3 p-3 text-white hover:bg-zinc-800 dark:hover:bg-zinc-700 rounded transition-colors text-sm font-medium"
                     >
                       <LinkIcon className="w-4 h-4 text-zinc-400" />
                       Paste URL
@@ -182,7 +182,7 @@ export default function AnalyzerPage() {
           <button
             onClick={handleAnalyze}
             disabled={isAnalyzing || (!input.trim() && attachments.length === 0)}
-            className="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-8 py-3 rounded-full font-bold flex items-center gap-3 active:scale-95 transition-all disabled:opacity-50"
+            className="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-8 py-3 rounded font-bold flex items-center gap-3 active:scale-95 transition-all disabled:opacity-40"
           >
             {isAnalyzing ? (
               <>
@@ -199,7 +199,7 @@ export default function AnalyzerPage() {
         </div>
 
         {error && (
-          <div className="mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm">
+          <div className="mt-4 p-4 rounded bg-rose-50 border border-rose-200 text-rose-800 text-sm">
             {error}
           </div>
         )}
@@ -214,14 +214,14 @@ export default function AnalyzerPage() {
             className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12"
           >
             <div className="md:col-span-2 space-y-8">
-              <div className="bg-white dark:bg-zinc-900 rounded-2xl editorial-shadow overflow-hidden border border-zinc-100 dark:border-zinc-800">
+              <div className="bg-white dark:bg-zinc-900 rounded-lg editorial-shadow overflow-hidden border border-zinc-200 dark:border-zinc-800">
                 <div className="p-8 border-b border-zinc-100 dark:border-zinc-800">
                   <div className="flex justify-between items-start mb-6">
                     <div>
                       <div className={cn(
                         "inline-flex items-center px-3 py-1 border rounded-md text-[10px] font-bold uppercase tracking-wider mb-3",
                         verdict.verdict === 'FALSE' ? "bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300 border-rose-100 dark:border-rose-900/50" :
-                        verdict.verdict === 'TRUE' ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900/50" :
+                        verdict.verdict === 'TRUE' ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-900/50" :
                         "bg-zinc-50 text-zinc-800 dark:bg-zinc-800/40 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700/50"
                       )}>
                         {verdict.verdict}
@@ -239,7 +239,7 @@ export default function AnalyzerPage() {
                   </p>
                   
                   {verdict.correction && (
-                     <p className="text-sm font-semibold leading-relaxed text-amber-600 dark:text-amber-500 font-body mb-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-900/30">
+                     <p className="text-sm font-semibold leading-relaxed text-amber-700 dark:text-amber-500 font-body mb-6 p-4 rounded bg-amber-50 dark:bg-amber-900/10 border border-l-4 border-amber-400 dark:border-amber-700">
                        <span className="font-bold flex items-center gap-1.5 mb-1 text-xs uppercase tracking-wider"><ShieldCheck className="w-3 h-3"/> Correction</span>
                        {verdict.correction}
                      </p>
@@ -270,27 +270,27 @@ export default function AnalyzerPage() {
             </div>
 
             <div className="space-y-8">
-              <div className="bg-white dark:bg-zinc-900 rounded-2xl editorial-shadow p-6 border border-zinc-100 dark:border-zinc-800">
-                <h3 className="font-headline text-xl font-bold mb-4 text-zinc-900 dark:text-white">Trusted Sources</h3>
+              <div className="bg-white dark:bg-zinc-900 rounded-lg editorial-shadow p-6 border border-zinc-200 dark:border-zinc-800">
+                <h3 className="font-headline text-xl font-bold mb-4 text-zinc-900 dark:text-white">Source References</h3>
                 <div className="space-y-4">
                   {result.sources.factChecks.map((fc: any, idx: number) => (
-                    <a key={idx} href={fc.url} target="_blank" className="block group border border-zinc-100 p-3 rounded-xl hover:border-emerald-400 transition-colors">
-                      <div className="text-[10px] text-emerald-600 font-bold mb-1 uppercase tracking-tight">{fc.publisher}</div>
-                      <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:underline underline-offset-4 decoration-emerald-500 leading-tight">
-                        {fc.title}
+                    <a key={idx} href={fc.url} target="_blank" className="block group border border-zinc-200 p-3 rounded hover:border-zinc-400 transition-colors">
+                      <div className="text-[10px] text-zinc-500 font-bold mb-1 uppercase tracking-tight">{fc.publisher}</div>
+                      <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:underline underline-offset-4 decoration-zinc-400 leading-tight">
+                        {fc.claimReviewed}
                       </div>
                     </a>
                   ))}
                   {result.sources.news.slice(0, 3).map((news: any, idx: number) => (
-                    <a key={idx} href={news.url} target="_blank" className="block group border border-zinc-100 p-3 rounded-xl hover:border-emerald-400 transition-colors">
-                      <div className="text-[10px] text-blue-600 font-bold mb-1 uppercase tracking-tight">{news.source}</div>
-                      <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:underline underline-offset-4 decoration-emerald-500 leading-tight">
+                    <a key={idx} href={news.url} target="_blank" className="block group border border-zinc-200 p-3 rounded hover:border-zinc-400 transition-colors">
+                      <div className="text-[10px] text-zinc-500 font-bold mb-1 uppercase tracking-tight">{news.source}</div>
+                      <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:underline underline-offset-4 decoration-zinc-400 leading-tight">
                         {news.title}
                       </div>
                     </a>
                   ))}
                   {result.sources.factChecks.length === 0 && result.sources.news.length === 0 && (
-                     <div className="text-sm text-zinc-400 text-center py-4">No verified sources found.</div>
+                     <div className="text-sm text-zinc-400 text-center py-4">No verified sources found in the evidence set.</div>
                   )}
                 </div>
               </div>

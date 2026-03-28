@@ -3,35 +3,85 @@
 @theme {
   --font-headline: var(--font-newsreader);
   --font-body: var(--font-inter);
-  
-  --color-surface: #f7f9fb;
-  --color-surface-dark: #121416;
-  --color-surface-container: #eceef0;
-  --color-surface-container-dark: #1a1c1e;
-  --color-primary: #000101;
-  --color-secondary: #006c4a;
-  --color-tertiary: #735c00;
-  --color-error: #ba1a1a;
+
+  /* Editorial color palette — high contrast, print-inspired */
+  --color-surface: #f4f4f0;
+  --color-surface-dark: #0e0e0e;
+  --color-surface-container: #e8e8e3;
+  --color-surface-container-dark: #181818;
+  --color-primary: #0a0a0a;
+  --color-secondary: #005c3d;
+  --color-tertiary: #614e00;
+  --color-error: #a81414;
+
+  /* Single-pixel rule color — ink on paper */
+  --color-rule: #c8c8c0;
+  --color-rule-dark: #2a2a2a;
 }
 
 @layer base {
   html {
-    font-size: 14px; /* Reduced from default 16px to "zoom out" */
+    font-size: 14px;
+    /* Sharper sub-pixel rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
-  
+
   body {
-    @apply font-body bg-surface text-zinc-900 transition-colors duration-300;
+    @apply font-body bg-surface text-zinc-900 transition-colors duration-200;
+    /* Tighter letter-spacing for editorial density */
+    letter-spacing: -0.01em;
   }
-  
+
   .dark body {
     @apply bg-surface-dark text-zinc-100;
   }
+
+  /* Enforce tight, editorial heading rhythm */
+  h1, h2, h3 {
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  /* Hard borders — no soft glow */
+  *:focus-visible {
+    outline: 2px solid #0a0a0a;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .dark *:focus-visible {
+    outline-color: #f4f4f0;
+  }
 }
 
+/* Print-style rule shadows — flat, directional, not diffuse */
 .editorial-shadow {
-  box-shadow: 0 12px 40px rgba(25, 28, 30, 0.06);
+  box-shadow: 0 1px 0 0 #c8c8c0, 0 4px 16px -2px rgba(10, 10, 10, 0.08);
 }
 
 .dark .editorial-shadow {
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 0 0 #2a2a2a, 0 4px 24px -4px rgba(0, 0, 0, 0.5);
+}
+
+/* Typographic rule — 1px ink line, used as a divider */
+.rule-line {
+  border-top: 1px solid var(--color-rule);
+}
+.dark .rule-line {
+  border-top: 1px solid var(--color-rule-dark);
+}
+
+/* Section label — all-caps, tight tracking, newspaper-style */
+.section-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b6b65;
+}
+
+.dark .section-label {
+  color: #7a7a72;
 }

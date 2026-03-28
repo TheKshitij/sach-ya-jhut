@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import RightSidebar from "../components/RightSidebar";
+import { ThemeProvider } from "../components/ThemeProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,7 +18,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "AsliCheck — AI Fact Checker",
+  title: "SachYaJhut — AI Fact Checker",
   description:
     "Verify any claim, headline, or WhatsApp forward instantly with AI-powered fact-checking. Supports text, URLs, and image screenshots in multiple languages.",
   keywords: ["fact check", "misinformation", "fake news", "AI", "verification"],
@@ -53,9 +54,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable} dark`}>
+    <html lang="en" className={`${inter.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <body>
-        <div className="min-h-screen bg-surface dark:bg-surface-dark transition-colors duration-300">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <div className="min-h-screen bg-surface dark:bg-surface-dark transition-colors duration-300">
           <Navbar />
           
           <div className="flex pt-14 max-w-[1400px] mx-auto px-4 gap-6">
@@ -78,7 +80,8 @@ export default function RootLayout({
               </div>
             </button>
           </div>
-        </div>
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

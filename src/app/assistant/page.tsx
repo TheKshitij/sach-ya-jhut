@@ -19,7 +19,7 @@ export default function AssistantPage() {
     {
       id: '1',
       role: 'assistant',
-      content: 'Hello! I am your VeriFeed Assistant. How can I help you fact-check today?',
+      content: 'AsliCheck is ready. Submit a claim, headline, or URL and I will cross-reference it against verified fact-check databases and news records.',
       timestamp: '10:10 AM',
     }
   ]);
@@ -70,10 +70,10 @@ export default function AssistantPage() {
             <Bot className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">VeriFeed Assistant</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">AsliCheck Assistant</h1>
             <p className="text-sm text-zinc-500 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              AI-Powered Fact-Checker • Active
+              Fact-verification engine • Live
             </p>
           </div>
         </div>
@@ -110,17 +110,17 @@ export default function AssistantPage() {
             )}
             
             <div className={cn(
-              "px-6 py-4 rounded-3xl max-w-[80%] shadow-sm",
+              "px-5 py-4 rounded-lg max-w-[80%] shadow-sm",
               msg.role === 'user' 
                 ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-tr-sm" 
-                : "bg-zinc-50 dark:bg-zinc-800/50 text-zinc-900 dark:text-zinc-100 rounded-tl-sm border border-zinc-100 dark:border-zinc-800"
+                : "bg-zinc-50 dark:bg-zinc-800/50 text-zinc-900 dark:text-zinc-100 rounded-tl-sm border border-zinc-200 dark:border-zinc-800"
             )}>
               <p className="text-base leading-relaxed font-body whitespace-pre-wrap">
                 {msg.content}
               </p>
 
               {msg.type === 'analysis' && msg.data && (
-                <div className="mt-4 bg-white dark:bg-zinc-900 p-4 rounded-xl border-l-4 border-amber-400 shadow-sm">
+                <div className="mt-4 bg-white dark:bg-zinc-900 p-4 rounded border-l-4 border-zinc-900 dark:border-zinc-400 shadow-sm">
                   <div className="flex items-center gap-2 mb-2">
                     <Info className="w-4 h-4 text-amber-500" />
                     <span className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-500 tracking-tight">
@@ -131,11 +131,11 @@ export default function AssistantPage() {
                     {msg.data.details}
                   </p>
                   <div className="flex gap-2 mt-4">
-                    <button className="bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 px-4 py-1.5 rounded-full text-xs font-bold hover:opacity-80 transition-opacity">
-                      View Details
+                    <button className="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-1.5 rounded text-xs font-bold hover:opacity-80 transition-opacity">
+                      View Sources
                     </button>
-                    <button className="bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-4 py-1.5 rounded-full text-xs font-bold hover:opacity-80 transition-opacity">
-                      Compare Sources
+                    <button className="bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-4 py-1.5 rounded text-xs font-bold hover:opacity-80 transition-opacity">
+                      Compare
                     </button>
                   </div>
                 </div>
@@ -150,17 +150,17 @@ export default function AssistantPage() {
 
       <footer className="p-6 space-y-4 bg-zinc-50/50 dark:bg-zinc-900/50 backdrop-blur-md border-t border-zinc-100 dark:border-zinc-800">
         <div className="flex flex-wrap gap-2 justify-center max-w-4xl mx-auto mb-2">
-          <button className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors flex items-center gap-2">
+          <button className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white px-4 py-2 rounded text-xs font-bold hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors flex items-center gap-2">
             <LinkIcon className="w-3 h-3" />
             Verify a Link
           </button>
-          <button className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors flex items-center gap-2">
+          <button className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white px-4 py-2 rounded text-xs font-bold hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors flex items-center gap-2">
             <Search className="w-3 h-3" />
-            Explain Trust Tags
+            Explain Trust Labels
           </button>
-          <button className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors flex items-center gap-2">
+          <button className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-white px-4 py-2 rounded text-xs font-bold hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors flex items-center gap-2">
             <FileCheck className="w-3 h-3" />
-            Today's Top Fact-Checks
+            Recent Fact-Checks
           </button>
         </div>
 
@@ -170,18 +170,18 @@ export default function AssistantPage() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-            placeholder="Ask VeriFeed about a news claim, headline, or source..."
-            className="w-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shadow-sm rounded-2xl py-5 pl-6 pr-16 focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500/30 text-lg font-headline italic placeholder:text-zinc-300 dark:placeholder:text-zinc-600 outline-none transition-all"
+            placeholder="Enter a claim, headline, or source URL to verify..."
+            className="w-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shadow-sm rounded-lg py-5 pl-6 pr-16 focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-400 text-base font-body placeholder:text-zinc-300 dark:placeholder:text-zinc-600 outline-none transition-all"
           />
           <button
             onClick={handleSend}
-            className="absolute right-3 top-1/2 -translate-y-1/2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 w-12 h-12 rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-md"
+            className="absolute right-3 top-1/2 -translate-y-1/2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 w-12 h-12 rounded flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-md"
           >
             <Send className="w-5 h-5" />
           </button>
         </div>
         <p className="text-[10px] text-center text-zinc-400 uppercase tracking-widest pt-2 font-bold">
-          Powered by VeriFeed Neural Intelligence • Data refreshed 2m ago
+          AsliCheck • Sources verified against public fact-check databases and newswires
         </p>
       </footer>
     </div>
