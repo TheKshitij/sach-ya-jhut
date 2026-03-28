@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Newsreader", serif;
+  --font-body: "Inter", sans-serif;
+  
+  --color-surface: #f7f9fb;
+  --color-surface-dark: #121416;
+  --color-surface-container: #eceef0;
+  --color-surface-container-dark: #1a1c1e;
+  --color-primary: #000101;
+  --color-secondary: #006c4a;
+  --color-tertiary: #735c00;
+  --color-error: #ba1a1a;
+}
+
+@layer base {
+  html {
+    font-size: 14px; /* Reduced from default 16px to "zoom out" */
+  }
+  
+  body {
+    @apply font-body bg-surface text-zinc-900 transition-colors duration-300;
+  }
+  
+  .dark body {
+    @apply bg-surface-dark text-zinc-100;
+  }
+}
+
+.editorial-shadow {
+  box-shadow: 0 12px 40px rgba(25, 28, 30, 0.06);
+}
+
+.dark .editorial-shadow {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+
